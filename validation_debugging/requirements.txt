@@ -1,0 +1,13 @@
+streamlit>=1.28.0
+langgraph>=0.0.40
+langchain-groq>=0.1.0
+langchain-core>=0.1.0
+tavily-python>=0.3.0
+plotly>=5.17.0
+pandas>=2.0.0
+pydantic>=2.4.0
+python-dotenv>=1.0.0
+google-generativeai
+jsonschema
+tenacity
+numpy
