@@ -91,3 +91,393 @@
 2025-11-11 08:08:28,930 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
 2025-11-11 08:08:29,661 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
 2025-11-11 08:08:30,817 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 11:13:15,776 - validation_debugging - INFO - [agent.py:210] - Gemini model initialized successfully
+2025-11-11 11:20:09,604 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:09,656 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:09,658 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:20:09,824 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 600ef5ef-5522-41b3-9579-cd344b8783b5
+2025-11-11 11:20:10,011 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:10,022 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:10,025 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:20:10,028 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 51989287-8796-45ea-9c08-1b4fbeca4a38
+2025-11-11 11:20:17,138 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:17,138 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:17,139 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:17,140 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 63d23b9a-ef3f-487a-b48a-3a371ae38d28
+2025-11-11 11:20:17,309 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:17,314 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:17,314 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:17,315 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 3a10fb3e-bd10-41fd-aaa7-36f74494ad17
+2025-11-11 11:20:24,052 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:24,052 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:24,053 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:24,056 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 36a5a40b-b7ec-4d0b-a46e-bab2474c2f2a
+2025-11-11 11:20:24,154 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:24,155 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:24,155 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:24,156 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 991c8429-357c-4fba-a356-a942a46dc99d
+2025-11-11 11:20:30,581 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:30,582 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:30,584 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:30,588 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ee73fcdb-edc7-40c4-baae-c859cf0da6e1
+2025-11-11 11:20:30,593 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:30,594 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:30,595 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:30,601 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 0449824a-7830-4f35-9e56-db4f7f9f3963
+2025-11-11 11:20:37,226 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:37,226 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:37,227 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:37,227 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ab4d86a0-1908-436c-83fb-8e23b4f3ee1e
+2025-11-11 11:20:37,231 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:37,233 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:37,236 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:37,239 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 35ad009d-a884-4b19-8a9b-81a875b274e9
+2025-11-11 11:20:44,057 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:44,059 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:44,059 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:44,061 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b18790e7-142a-44c4-a40c-866338982386
+2025-11-11 11:20:44,221 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:44,222 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:44,223 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:44,224 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 6c436473-661a-4156-8d3d-983827077160
+2025-11-11 11:20:51,772 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:51,773 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:51,773 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:51,776 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 4081a121-4070-4d28-af75-791c925a9d20
+2025-11-11 11:20:51,808 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:51,809 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:51,811 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:51,812 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d35024e0-b540-4b54-9e5f-472b10100101
+2025-11-11 11:20:58,456 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:58,456 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:58,457 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:58,459 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b5d5b8fe-5148-4085-be7d-1d3ca5c18156
+2025-11-11 11:20:58,563 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:20:58,563 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:20:58,564 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:20:58,567 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 43d0426e-8d16-445e-90ab-918fdcae8870
+2025-11-11 11:26:07,374 - validation_debugging - INFO - [agent.py:210] - Gemini model initialized successfully
+2025-11-11 11:28:45,677 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:45,698 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:45,698 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:28:45,729 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c3629ede-9ddb-40cf-991a-8f42b46e87eb
+2025-11-11 11:28:45,769 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:45,769 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:45,769 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:28:45,772 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c9cd606e-3fe1-4660-af6c-72e5e4eea081
+2025-11-11 11:28:52,430 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:52,430 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:52,431 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:28:52,431 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user a3117da3-c36c-46d2-be6e-1bd4eef8c9a3
+2025-11-11 11:28:52,463 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:52,464 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:52,464 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:28:52,465 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 8aa53cb0-e5a8-4505-ab67-9697e6aca754
+2025-11-11 11:28:58,925 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:58,927 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:58,930 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:28:58,932 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ee841a9c-a7f7-412e-9ac6-1f2690ac0891
+2025-11-11 11:28:58,938 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:28:58,939 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:28:58,939 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:28:58,941 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user f45270ca-b15b-4764-a25f-bf871dab45a0
+2025-11-11 11:29:05,566 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:05,567 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:05,567 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:05,568 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c97cb6ff-591d-4236-8199-1e80014ae9b5
+2025-11-11 11:29:05,629 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:05,631 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:05,632 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:05,633 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user e2503b8d-4509-4b35-9c38-b6fc44e4b4c3
+2025-11-11 11:29:11,892 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:11,892 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:11,893 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:11,893 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user f7aa30a3-f42e-49f3-a107-e2a2e5bb1508
+2025-11-11 11:29:11,927 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:11,927 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:11,929 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:11,930 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user a4cbc33e-a1fc-4a22-bc52-5525d70f277e
+2025-11-11 11:29:18,169 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:18,170 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:18,170 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:18,171 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 3b883d20-caba-484f-b9c0-ca6c2840a115
+2025-11-11 11:29:18,440 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:18,441 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:18,441 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:18,442 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 690f42be-4d63-4cd4-bb50-486f5b276124
+2025-11-11 11:29:24,501 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:24,502 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:24,502 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:24,504 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 54c4f116-d77d-4509-b825-1d1cd23654a8
+2025-11-11 11:29:24,761 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:24,761 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:24,762 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:24,762 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c0c5840e-4350-4a89-85f5-2c564b42fe2b
+2025-11-11 11:29:30,841 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:30,842 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:30,843 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:30,844 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 6a6312c0-b06c-434c-8aeb-3a05f411520b
+2025-11-11 11:29:31,380 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:29:31,380 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:29:31,381 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:29:31,382 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user fc24be3f-fa8d-4c9f-ad5d-781910ea94c4
+2025-11-11 11:34:51,283 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:34:51,296 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:34:51,298 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:34:51,424 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user cd081d04-bd2c-4437-893a-c553a4d915cc
+2025-11-11 11:34:58,650 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:34:58,651 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:34:58,651 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:34:58,653 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 80860577-0f61-42f7-8009-efb502a531ab
+2025-11-11 11:35:04,944 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:04,945 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:04,946 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:04,946 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 57c1c1fe-1dfe-4472-8cbd-33593959fda7
+2025-11-11 11:35:11,313 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:11,314 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:11,314 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:11,315 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user e8da99b0-5c9c-44c8-a504-acf73adda8c3
+2025-11-11 11:35:17,605 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:17,606 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:17,606 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:17,607 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 653cad63-523c-48b5-b8c5-4d84012fabce
+2025-11-11 11:35:23,906 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:23,906 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:23,906 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:23,907 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user e98482c5-542b-4d6e-a646-608281c9315a
+2025-11-11 11:35:30,181 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:30,181 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:30,182 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:30,183 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 5c7d21ff-8ba7-4e0d-b996-8694cc3b1f7a
+2025-11-11 11:35:36,537 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:35:36,537 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:35:36,538 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:35:36,538 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user af38ae01-fcf1-4ba6-889f-a374e2767b4a
+2025-11-11 11:38:24,228 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:24,231 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:24,232 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:38:24,250 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d54abb0b-5196-4fc8-864c-0851ac5d5c55
+2025-11-11 11:38:24,269 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:24,270 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:24,270 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 11:38:24,271 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user bb3136b7-098d-474f-b98b-8ed9b1147694
+2025-11-11 11:38:30,675 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:30,675 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:30,675 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:30,676 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 7042948d-dd63-468b-9478-12504bbacc14
+2025-11-11 11:38:30,729 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:30,730 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:30,730 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:30,731 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 299dfec5-a0f3-450b-ba6a-3d699bf2886f
+2025-11-11 11:38:37,080 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:37,080 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:37,080 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:37,081 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ba36b647-d0bb-412c-a20d-abfb6e65afe2
+2025-11-11 11:38:37,231 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:37,232 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:37,232 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:37,234 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 71e56121-14b3-4a45-9cc3-719469a4e03d
+2025-11-11 11:38:43,541 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:43,541 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:43,541 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:43,542 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user cc3677b9-e8ca-4dc6-a125-0fe6e2f06b20
+2025-11-11 11:38:43,595 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:43,595 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:43,595 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:43,596 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c8f99286-89b0-4a5e-8c2a-37d6e577d959
+2025-11-11 11:38:49,966 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:49,966 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:49,966 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:49,967 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user dc4cbb0f-e40e-4cb7-b4e0-b65fa230ff01
+2025-11-11 11:38:50,026 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:50,029 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:50,029 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:50,031 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ec93114b-8129-4c1f-9e76-064eeea436c0
+2025-11-11 11:38:56,564 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:56,565 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:56,565 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:56,566 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 0e1245c4-b294-459d-a05e-1f2992be6743
+2025-11-11 11:38:56,635 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:38:56,638 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:38:56,644 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:38:56,646 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 6fc00abe-69f3-40fd-9cf2-faffd91ea220
+2025-11-11 11:39:03,444 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:39:03,444 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:39:03,445 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:39:03,446 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 59687c16-8140-4afc-9917-353c07f8624d
+2025-11-11 11:39:03,450 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:39:03,451 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:39:03,451 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:39:03,452 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user dbe358d6-8e4c-43d1-8b08-1ec15c610fd9
+2025-11-11 11:39:09,934 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:39:09,934 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:39:09,934 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:39:09,935 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user de4677cb-6d7b-4304-a63a-c9b0a6e99e8e
+2025-11-11 11:39:09,989 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 11:39:09,989 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 11:39:09,990 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 11:39:09,991 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d34f2225-d123-471e-bcd0-edb9db3049fe
+2025-11-11 12:21:46,263 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:46,274 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:46,278 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:21:46,309 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d55820e9-862e-4aae-a9cd-32b8d0ca1b99
+2025-11-11 12:21:46,377 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:46,379 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:46,380 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:21:46,381 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d1aea600-b1a6-4471-899d-8637a074cf67
+2025-11-11 12:21:52,998 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:52,998 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:52,999 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:21:53,002 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 38554705-5363-484d-94bc-96fc62243786
+2025-11-11 12:21:53,055 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:53,056 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:53,056 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:21:53,057 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user f46dab6b-ccbe-4f91-8616-8f7a0c31de19
+2025-11-11 12:21:59,480 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:59,480 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:59,481 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:21:59,482 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user fef1de78-54e2-4db4-bd89-8bf7fbe273f9
+2025-11-11 12:21:59,522 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:21:59,523 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:21:59,523 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:21:59,523 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user dfc7a018-9ae5-4d23-82bf-97d3d93dca3a
+2025-11-11 12:22:05,898 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:05,899 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:05,900 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:05,900 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 18bcd0d1-bbda-4e81-8d82-c9b04a284cdc
+2025-11-11 12:22:05,952 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:05,952 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:05,953 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:05,954 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b46ac615-a347-42da-8919-b1e27155b656
+2025-11-11 12:22:12,355 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:12,356 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:12,356 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:12,357 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 11ab46e9-8a3b-4e83-937b-b5dc6edcf4a4
+2025-11-11 12:22:12,365 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:12,367 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:12,368 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:12,370 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b2401826-5148-45e3-8b80-db9434688a78
+2025-11-11 12:22:19,119 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:19,122 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:19,129 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:19,136 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 5cff73a6-a084-45e3-ac62-f061cf2e7e6c
+2025-11-11 12:22:19,405 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:19,406 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:19,410 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:19,411 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user dbceb13a-2a9f-4c36-8dc1-01965b55f515
+2025-11-11 12:22:25,814 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:25,816 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:25,817 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:25,819 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 2f539265-bb81-4843-83dd-b84ba0bd7d54
+2025-11-11 12:22:25,883 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:25,883 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:25,884 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:25,885 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 7347b6bb-0cb7-495a-af3b-1f90558f2515
+2025-11-11 12:22:32,203 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:32,203 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:32,204 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:32,204 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 0208c24f-d5bb-49a4-9e4b-24162d13f164
+2025-11-11 12:22:32,246 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:22:32,246 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:22:32,247 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:22:32,250 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user a68085de-59cd-4307-a936-7e07fc85cb10
+2025-11-11 12:43:37,619 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:43:37,631 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:43:37,632 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:43:37,726 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user aa27d8fa-2374-4d8f-a6b4-38cf2e616cb4
+2025-11-11 12:43:44,805 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:43:44,805 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:43:44,806 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:43:44,806 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b79aec1b-1249-47cd-bec3-7722f2cf3781
+2025-11-11 12:43:51,085 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:43:51,086 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:43:51,086 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:43:51,086 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 013b4846-a2cb-4433-b699-5dd9a03d585c
+2025-11-11 12:43:57,339 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:43:57,339 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:43:57,339 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:43:57,340 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 4d57e0ec-4fe8-42e7-b45d-8757f72c1079
+2025-11-11 12:44:03,657 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:44:03,657 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:44:03,657 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:44:03,658 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d9a345ed-b158-4ac5-ab5d-5936384d221a
+2025-11-11 12:44:09,919 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:44:09,920 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:44:09,920 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:44:09,921 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 0b6b7545-2591-49f1-9b04-ebaa964fc427
+2025-11-11 12:44:16,160 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:44:16,160 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:44:16,160 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:44:16,161 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user e20b4fd7-a40b-452b-952f-addae6a0c95d
+2025-11-11 12:44:22,436 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:44:22,437 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:44:22,438 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:44:22,439 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 34d03f9a-f4b7-45a3-b5e9-14042f904508
+2025-11-11 12:44:35,231 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762799191083_eym47b5m6
+2025-11-11 12:44:35,233 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762799191083_eym47b5m6)
+2025-11-11 12:44:35,234 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:44:35,235 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 1b31db64-eaee-40c0-ad9c-40f3388f8cb3
+2025-11-11 12:47:56,627 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:47:56,641 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:47:56,642 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:47:56,666 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b70092d7-64d5-4f5f-9ef1-b408d18caea1
+2025-11-11 12:47:56,752 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:47:56,753 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:47:56,754 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 24
+2025-11-11 12:47:56,754 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 71789d77-1bc6-4ba5-9f28-c08d133f717a
+2025-11-11 12:48:03,111 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:03,111 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:03,111 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:03,112 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 4e8e3492-9a3f-4ea3-bdc1-609f88d3632a
+2025-11-11 12:48:03,176 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:03,176 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:03,176 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:03,177 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user b2b8bba4-0cc8-4f93-b2c3-32121da28a6d
+2025-11-11 12:48:09,393 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:09,393 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:09,393 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:09,393 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user cfafa0b9-dbf3-4794-8580-bd6c745fd29f
+2025-11-11 12:48:09,429 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:09,429 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:09,429 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:09,430 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user ec65bd64-e2e1-4960-8267-684777f480de
+2025-11-11 12:48:15,680 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:15,680 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:15,680 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:15,681 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 8ecad762-5cdc-4f74-a000-79a7dc0c42dd
+2025-11-11 12:48:15,693 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:15,694 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:15,694 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:15,694 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 91b53733-f74d-4508-a022-1fd167b4fcc7
+2025-11-11 12:48:21,987 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:21,987 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:21,987 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:21,988 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 06f04c03-4e81-41d9-b290-084de3984b6b
+2025-11-11 12:48:22,029 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:22,030 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:22,030 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:22,031 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 5925392f-b2b2-4ef3-91e1-6bb7d5325b62
+2025-11-11 12:48:28,194 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:28,194 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:28,195 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:28,195 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 7253bb16-ab09-4ace-9f60-f87205e3b8f0
+2025-11-11 12:48:28,374 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:28,374 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:28,375 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:28,375 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user d3b82c61-3229-4f42-8e5a-16f7e9eb3948
+2025-11-11 12:48:34,433 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:34,434 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:34,434 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:34,434 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 09713de9-bd88-4e96-a4a7-be1e812b7646
+2025-11-11 12:48:34,600 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:34,600 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:34,600 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:34,601 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user a0ed6968-2d31-4380-87b9-35afa18c1a12
+2025-11-11 12:48:40,649 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:40,649 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:40,649 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:40,650 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user 110def6d-9324-4bd8-bc3b-0f5881556b40
+2025-11-11 12:48:40,786 - validation_debugging.routes - INFO - [routes.py:57] - Starting validation for session session_1762839923632_5ijchfgwa
+2025-11-11 12:48:40,787 - validation_debugging.routes - INFO - [routes.py:65] - Using provided ST code directly (coding session: session_1762839923632_5ijchfgwa)
+2025-11-11 12:48:40,787 - validation_debugging.routes - INFO - [routes.py:69] - Using final ST code length: 1828
+2025-11-11 12:48:40,788 - validation_debugging.routes - INFO - [routes.py:233] - Creating validation session for user c37e01f1-d6fd-475f-8786-dabb6f14750e

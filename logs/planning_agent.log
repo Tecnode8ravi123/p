@@ -8356,3 +8356,7 @@ WHERE jobs.id = ?]
 2025-11-11 08:48:02,327 - validation_debugging.routes - WARNING - Could not get coding results: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
 2025-11-11 08:48:02,327 - validation_debugging.routes - INFO - Using final ST code length: 1828
 2025-11-11 08:48:02,327 - validation_debugging.routes - INFO - Creating validation session for user 41c3961d-a992-4bc0-8bc1-fa70412ef7e6
+2025-11-11 11:06:10,717 - planning_agent - INFO - Gemini model initialized successfully
+2025-11-11 11:11:37,199 - planning_agent - INFO - Gemini model initialized successfully
+2025-11-11 11:13:14,183 - planning_agent - INFO - Gemini model initialized successfully
+2025-11-11 11:26:06,874 - planning_agent - INFO - Gemini model initialized successfully
