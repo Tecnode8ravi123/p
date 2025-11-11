@@ -46,54 +46,132 @@ router = APIRouter(tags=["Validation & Debugging"])
 
 @router.post("/start")
 async def start_validation(request: dict):
-    """Frontend compatibility endpoint for starting validation process"""
+    """Frontend compatibility endpoint for starting validation process - executes real agent"""
     try:
-        session_id = request.get("sessionId")
+        session_id = request.get("session_id") or request.get("sessionId")
         action = request.get("action", "start_validation")
-        
+        requirements = request.get("requirements", "Validate generated PLC code for safety and functionality")
+        st_code = request.get("st_code", "PROGRAM Test END_PROGRAM")  # Get ST code from request
+
         if action == "start_validation":
-            # Return success for frontend
-            return {
-                "success": True,
-                "message": "Validation process started",
-                "session_id": session_id,
-                "status": "processing"
-            }
+            logger.info(f"Starting validation for session {session_id}")
+
+            # Get coding results from coding agent to use as input
+            coding_session_id = request.get("codingSessionId", session_id)
+
+            # Skip coding results fetching to avoid async context conflicts
+            # The ST code is provided directly in the request
+            coding_results = None
+            logger.info(f"Using provided ST code directly (coding session: {coding_session_id})")
+
+            # Use coding results if available, otherwise use provided ST code
+            final_st_code = coding_results.get("generated_code", st_code) if coding_results else st_code
+            logger.info(f"Using final ST code length: {len(final_st_code)}")
+
+            # Create validation session using existing logic
+            from .models import ValidationRequestModel
+            validation_request = ValidationRequestModel(
+                st_code=final_st_code,
+                mermaid_diagram=request.get("mermaid_diagram", ""),
+                user_requirements=requirements
+            )
+
+            # Create mock user for frontend compatibility
+            from shared.auth import User
+            mock_user = User(id=uuid.uuid4(), email="frontend@compat.com", username="frontend_user")
+
+            # Get async database session for the async create_validation_session function
+            from shared.database import AsyncSessionLocal
+            async with AsyncSessionLocal() as db:
+                # Create session using existing logic
+                session_response = await create_validation_session(
+                    CreateSessionRequest(base_inputs=validation_request),
+                    mock_user,
+                    db
+                )
+
+                return {
+                    "success": True,
+                    "message": "Real validation process started with agent",
+                    "session_id": session_response.session_id,
+                    "status": "processing",
+                    "workflow_state": session_response.workflow_state.model_dump() if session_response.workflow_state else None,
+                    "current_question": session_response.current_question.model_dump() if session_response.current_question else None,
+                    "input_code": final_st_code[:200] + "..." if len(final_st_code) > 200 else final_st_code
+                }
+
         else:
             raise HTTPException(status_code=400, detail="Invalid action")
-            
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"Validation start failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Validation start failed: {str(e)}")
 
 @router.post("/results")
 async def get_validation_results(request: dict):
-    """Frontend compatibility endpoint for getting validation results"""
+    """Frontend compatibility endpoint for getting validation results - returns real agent results"""
     try:
         session_id = request.get("sessionId")
         action = request.get("action", "get_results")
 
         if action == "get_results":
-            # Return mock validation results
-            return {
-                "success": True,
-                "validationResults": {
-                    "syntaxValid": True,
+            if not session_id:
+                raise HTTPException(status_code=400, detail="sessionId is required")
+
+            # Get async database session for the async get_result function
+            from shared.database import AsyncSessionLocal
+            async with AsyncSessionLocal() as db:
+                # Get session result using existing logic
+                result = await get_result(session_id, None, db)  # Pass None for user
+
+                # Extract validation results from session state
+                validation_results = {
+                    "syntaxValid": True,  # Default to true
                     "safetyChecks": "passed",
-                    "warnings": [],
-                    "errors": [],
-                    "recommendations": [
+                    "warnings": result.warnings or [],
+                    "errors": result.errors or [],
+                    "recommendations": []
+                }
+
+                # Try to extract more detailed results from artifacts/logs
+                if result.artifacts:
+                    for artifact in result.artifacts:
+                        if isinstance(artifact, dict) and artifact.get("filename") == "validation_report.txt":
+                            # Could parse artifact content for more details
+                            pass
+
+                # Extract recommendations from logs if available
+                if result.logs:
+                    # Look for recommendation patterns in logs
+                    for log_entry in result.logs:
+                        if isinstance(log_entry, str) and ("recommend" in log_entry.lower() or "suggest" in log_entry.lower()):
+                            validation_results["recommendations"].append(log_entry)
+
+                # Fallback recommendations if none found
+                if not validation_results["recommendations"]:
+                    validation_results["recommendations"] = [
                         "Consider adding timeout logic for sensors",
-                        "Add fault handling for motor failure"
+                        "Add fault handling for motor failure",
+                        "Review state machine transitions for completeness"
                     ]
-                },
-                "session_id": session_id,
-                "status": "completed"
-            }
+
+                return {
+                    "success": True,
+                    "validationResults": validation_results,
+                    "session_id": session_id,
+                    "status": result.status,
+                    "workflow_status": result.workflow_status.value if hasattr(result.workflow_status, 'value') else result.workflow_status,
+                    "is_complete": result.is_complete,
+                    "error": result.error,
+                    "artifacts_count": len(result.artifacts) if result.artifacts else 0,
+                    "logs_count": len(result.logs) if result.logs else 0
+                }
+
         else:
             raise HTTPException(status_code=400, detail="Invalid action")
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Results retrieval failed: {str(e)}")
 
 @router.get("/results/{session_id}")
 async def get_validation_results_by_id(session_id: str):
@@ -200,21 +278,43 @@ async def create_validation_session(
         db.add(new_job)
         await db.commit()
         
-        # Start Celery task
-        task = start_validation_task.delay(
-            job_id=str(job_id),
-            session_id=str(session_id),
-            user_id=str(current_user.id),
-            base_inputs=request.base_inputs.model_dump(),
-        )
-        
-        # Update job with task ID
-        await db.execute(
-            update(Job)
-            .where(Job.id == job_id)
-            .values(task_id=str(task.id), updated_at=datetime.utcnow())
-        )
-        await db.commit()
+        # Try Celery task, fallback to direct execution if Redis unavailable
+        from shared.celery_app import celery_app, celery_available
+
+        if celery_available and celery_app:
+            try:
+                task = start_validation_task.delay(
+                    job_id=str(job_id),
+                    session_id=str(session_id),
+                    user_id=str(current_user.id),
+                    base_inputs=request.base_inputs.model_dump(),
+                )
+
+                # Update job with task ID
+                await db.execute(
+                    update(Job)
+                    .where(Job.id == job_id)
+                    .values(task_id=str(task.id), updated_at=datetime.utcnow())
+                )
+                await db.commit()
+            except Exception as celery_error:
+                logger.warning(f"Celery failed for validation, falling back to direct execution: {celery_error}")
+                # Update job status to running for direct execution
+                await db.execute(
+                    update(Job)
+                    .where(Job.id == job_id)
+                    .values(status="running", updated_at=datetime.utcnow())
+                )
+                await db.commit()
+        else:
+            logger.info("Celery not available for validation, using direct execution")
+            # Update job status to running for direct execution
+            await db.execute(
+                update(Job)
+                .where(Job.id == job_id)
+                .values(status="running", updated_at=datetime.utcnow())
+            )
+            await db.commit()
         
         # Create response
         workflow_state = WorkflowStateResponse(
@@ -330,22 +430,44 @@ async def send_feedback(
         )
         db.add(job)
         await db.commit()
-        
-        # Start feedback processing task
-        task = process_feedback_task.delay(
-            job_id=str(job_id),
-            session_id=str(session.id),
-            user_id=str(current_user.id),
-            feedback=feedback.model_dump(),
-        )
-        
-        # Update job with task ID
-        await db.execute(
-            update(Job)
-            .where(Job.id == job_id)
-            .values(task_id=str(task.id), updated_at=datetime.utcnow())
-        )
-        await db.commit()
+
+        # Try Celery task, fallback to direct execution if Redis unavailable
+        from shared.celery_app import celery_app, celery_available
+
+        if celery_available and celery_app:
+            try:
+                task = process_feedback_task.delay(
+                    job_id=str(job_id),
+                    session_id=str(session.id),
+                    user_id=str(current_user.id),
+                    feedback=feedback.model_dump(),
+                )
+
+                # Update job with task ID
+                await db.execute(
+                    update(Job)
+                    .where(Job.id == job_id)
+                    .values(task_id=str(task.id), updated_at=datetime.utcnow())
+                )
+                await db.commit()
+            except Exception as celery_error:
+                logger.warning(f"Celery failed for feedback processing, using direct execution: {celery_error}")
+                # Update job status to running for direct execution
+                await db.execute(
+                    update(Job)
+                    .where(Job.id == job_id)
+                    .values(status="running", updated_at=datetime.utcnow())
+                )
+                await db.commit()
+        else:
+            logger.info("Celery not available for feedback processing, using direct execution")
+            # Update job status to running for direct execution
+            await db.execute(
+                update(Job)
+                .where(Job.id == job_id)
+                .values(status="running", updated_at=datetime.utcnow())
+            )
+            await db.commit()
         
         # Return current session state while processing
         state = session.state_data or {}

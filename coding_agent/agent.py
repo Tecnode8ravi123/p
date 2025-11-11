@@ -26,18 +26,18 @@ from functools import wraps
 # make changes for the human messages and AI messages
 
 def _setup_logger() -> logging.Logger:
-    logger = logging.getLogger("plc_agents")
+    logger = logging.getLogger("coding_agent")
     if logger.handlers:
         return logger  # prevent duplicate handlers on reruns
 
     logger.setLevel(logging.INFO)
 
     # Create logs directory if it doesn't exist
-    logs_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "logs")
-    os.makedirs(logs_dir, exist_ok=True)
-    
+    logs_dir = Path(__file__).parent.parent / "logs"
+    logs_dir.mkdir(exist_ok=True)
+
     # File handler (rotating)
-    log_file = os.path.join(logs_dir, "coding_agent.log")
+    log_file = logs_dir / "coding_agent.log"
     fh = RotatingFileHandler(log_file, maxBytes=1_000_000, backupCount=3, encoding="utf-8")
     fh.setLevel(logging.INFO)
 
@@ -53,6 +53,9 @@ def _setup_logger() -> logging.Logger:
 
     logger.addHandler(fh)
     logger.addHandler(ch)
+
+    # Prevent propagation to root logger to avoid conflicts
+    logger.propagate = False
     return logger
 
 logger = _setup_logger()

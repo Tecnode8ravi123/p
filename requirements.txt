@@ -75,5 +75,6 @@ databases
 # Development dependencies
 pytest 
 pytest-asyncio 
+aiosqlite
 httpx
 greenlet 

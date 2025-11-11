@@ -35,15 +35,30 @@ from dotenv import load_dotenv
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type #Python library for retrying functions with flexible control
 import google.generativeai as genai
 # Configure comprehensive logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s',
-    handlers=[
-        logging.FileHandler('logs/validation_agent.log'),
-        logging.StreamHandler()
-    ]
-)
-logger = logging.getLogger(__name__)
+# Setup validation logger with dedicated file handler
+logger = logging.getLogger('validation_debugging')
+logger.setLevel(logging.INFO)
+
+# Only add handlers if they don't already exist
+if not logger.handlers:
+    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s')
+
+    # File handler for validation logs
+    logs_dir = Path(__file__).parent.parent / "logs"
+    logs_dir.mkdir(exist_ok=True)
+    file_handler = logging.FileHandler(logs_dir / 'validation_agent.log')
+    file_handler.setLevel(logging.INFO)
+    file_handler.setFormatter(formatter)
+    logger.addHandler(file_handler)
+
+    # Stream handler for console output
+    stream_handler = logging.StreamHandler()
+    stream_handler.setLevel(logging.INFO)
+    stream_handler.setFormatter(formatter)
+    logger.addHandler(stream_handler)
+
+    # Prevent propagation to root logger to avoid conflicts
+    logger.propagate = False
 
 # Load environment variables
 load_dotenv()
@@ -2444,22 +2459,30 @@ class ValidationDebuggingAgent:
         Handles both new sessions and feedback processing.
         """
         try:
+            print(f"DEBUG: execute_enhanced_debugging_workflow called with base_inputs={base_inputs}, prev_state={prev_state}")
+
             if base_inputs:
                 # New session - extract parameters from base_inputs
                 st_code = base_inputs.get('st_code', '')
                 mermaid_diagram = base_inputs.get('mermaid_diagram', '')
                 user_requirements = base_inputs.get('user_requirements', '')
+                print(f"DEBUG: Extracted from base_inputs: st_code={len(st_code)} chars, mermaid_diagram={len(mermaid_diagram)} chars")
             elif prev_state:
                 # Feedback processing - use previous state
                 st_code = prev_state.get('st_code', '')
                 mermaid_diagram = prev_state.get('mermaid_diagram', '')
                 user_requirements = prev_state.get('user_requirements', '')
+                print(f"DEBUG: Extracted from prev_state: st_code={len(st_code)} chars, mermaid_diagram={len(mermaid_diagram)} chars")
             else:
                 raise ValueError("Either base_inputs or prev_state must be provided")
-            
+
+            print(f"DEBUG: About to call execute_enhanced_debugging_workflow with st_code length: {len(st_code)}")
+
             # Execute the main workflow
             result = execute_enhanced_debugging_workflow(st_code, mermaid_diagram, user_requirements)
-            
+
+            print(f"DEBUG: Main workflow execution completed. Result: {result}")
+
             # Convert result to session state format
             session_state = {
                 "st_code": st_code,
@@ -2482,7 +2505,8 @@ class ValidationDebuggingAgent:
                     "code_changed": result.get("code_changed", False)
                 }
             }
-            
+
+            print(f"DEBUG: Returning session_state with keys: {list(session_state.keys())}")
             return session_state
             
         except Exception as e:
@@ -2552,7 +2576,12 @@ def execute_enhanced_debugging_workflow(st_code: str, mermaid_diagram: str = "",
         # Validate inputs
         if not st_code or not st_code.strip():
             raise ValueError("ST code cannot be empty")
-        
+
+        print(f"DEBUG: execute_enhanced_debugging_workflow called")
+        print(f"DEBUG: st_code length: {len(st_code)}")
+        print(f"DEBUG: mermaid_diagram length: {len(mermaid_diagram)}")
+        print(f"DEBUG: user_requirements length: {len(user_requirements)}")
+
         logger.info(f"📊 Input summary:")
         logger.info(f"   ST code: {len(st_code)} characters, {len(st_code.splitlines())} lines")
         logger.info(f"   Mermaid: {'Yes' if mermaid_diagram.strip() else 'No'}")
@@ -2623,6 +2652,15 @@ def execute_enhanced_debugging_workflow(st_code: str, mermaid_diagram: str = "",
             "version": "2.0-enhanced"
         }
         
+        print(f"DEBUG: Workflow completion summary:")
+        print(f"  Status: {results['validation_status']}")
+        print(f"  Confidence: {results['confidence_score']:.2f}")
+        print(f"  Iterations: {results['loop_count']}")
+        print(f"  Time: {execution_time:.2f}s")
+        print(f"  Errors found: {results['total_errors']}")
+        print(f"  Code changed: {results['code_changed']}")
+        print(f"  Results keys: {list(results.keys())}")
+
         logger.info("📊 WORKFLOW COMPLETION SUMMARY:")
         logger.info(f" ✅ Status: {results['validation_status']}")
         logger.info(f" 🎯 Confidence: {results['confidence_score']:.2f}")
@@ -2630,7 +2668,7 @@ def execute_enhanced_debugging_workflow(st_code: str, mermaid_diagram: str = "",
         logger.info(f" ⏱️ Time: {execution_time:.2f}s")
         logger.info(f" 🐛 Errors found: {results['total_errors']}")
         logger.info(f" 🔧 Code changed: {results['code_changed']}")
-        
+
         return results
         
     except Exception as e:

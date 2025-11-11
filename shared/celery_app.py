@@ -1,4 +1,4 @@
-# """
+"""
 # Celery configuration for distributed task processing.
 # Handles long-running AI agent tasks with progress tracking.
 # """
@@ -237,17 +237,24 @@ def run_async(coro):
 log = logging.getLogger(__name__)
 
 # ---- Celery app ----
-celery_app = Celery(
-    "plc_workers",
-    broker=settings.redis_url,
-    backend=settings.redis_url,
-    include=[
-        "planning_agent.tasks",
-        "coding_agent.tasks",
-        "validation_debugging.tasks",
-        "full_pipeline.tasks",
-    ],
-)
+# Try to create Celery app, fallback to None if Redis unavailable
+try:
+    celery_app = Celery(
+        "plc_workers",
+        broker=settings.redis_url,
+        backend=settings.redis_url,
+        include=[
+            "planning_agent.tasks",
+            "coding_agent.tasks",
+            "validation_debugging.tasks",
+            "full_pipeline.tasks",
+        ],
+    )
+    celery_available = True
+except Exception as e:
+    print(f"Celery/Redis unavailable: {e}")
+    celery_app = None
+    celery_available = False
 
 celery_app.conf.update(
     task_serializer="json",
@@ -332,7 +339,17 @@ class DatabaseManager:
     ):
         async with WorkerSessionLocal() as db:
             try:
-                q = await db.execute(select(Job).where(Job.id == job_id))
+                # Convert job_id string to UUID if needed
+                if isinstance(job_id, str):
+                    try:
+                        job_uuid = uuid.UUID(job_id)
+                    except ValueError:
+                        log.error(f"Invalid UUID format for job_id: {job_id}")
+                        return
+                else:
+                    job_uuid = job_id
+
+                q = await db.execute(select(Job).where(Job.id == job_uuid))
                 job = q.scalar_one_or_none()
                 if not job:
                     return

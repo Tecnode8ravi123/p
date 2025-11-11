@@ -1,0 +1,93 @@
+2025-11-11 08:01:20,016 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,062 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,062 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,088 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,162 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,255 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,313 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,325 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:20,976 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:20,976 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:20,977 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:20,986 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:21,051 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:21,066 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:21,142 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:21,222 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:22,619 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,651 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,659 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,707 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,709 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,727 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,784 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:22,888 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:30,290 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:30,808 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:30,808 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:31,881 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:01:37,029 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:01:37,399 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:01:38,320 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:41,709 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:41,710 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:41,710 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:41,711 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:41,712 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:42,621 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:42,664 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:42,664 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:42,665 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:42,665 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:42,677 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:43,448 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:44,381 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:44,381 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:44,381 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:44,400 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:44,465 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:44,958 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:54,173 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:54,175 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:54,175 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:05:54,858 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:54,858 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:54,858 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:54,858 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:05:55,852 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:55,855 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:05:55,861 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:16,524 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:16,526 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:16,527 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:17,511 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:17,511 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:17,511 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:19,628 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:19,813 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:19,822 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:19,980 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:28,213 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:28,215 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:28,997 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:28,998 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:30,571 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:30,572 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:41,113 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:41,115 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:06:41,574 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:41,575 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:06:42,553 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:06:42,561 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:08:18,982 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:08:18,983 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:08:18,983 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:08:19,776 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:08:19,776 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:08:19,776 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:08:21,301 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:08:21,302 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:08:21,310 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully
+2025-11-11 08:08:28,930 - validation_debugging.agent - INFO - [agent.py:195] - Gemini model initialized successfully
+2025-11-11 08:08:29,661 - plc_agents - INFO - [agent.py:106] - Environment variables loaded (keys not logged).
+2025-11-11 08:08:30,817 - planning_agent.agent - INFO - [agent.py:69] - Gemini model initialized successfully

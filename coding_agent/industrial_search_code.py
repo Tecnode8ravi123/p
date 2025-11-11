@@ -39,11 +39,16 @@ except Exception:  # pragma: no cover
 # ----------------------------- Logging ---------------------------------
 
 logger = logging.getLogger("industrial_search")
+logger.setLevel(logging.INFO)
+
+# Only add handlers if they don't already exist
 if not logger.handlers:
     _h = logging.StreamHandler()
     _h.setFormatter(logging.Formatter("[%(levelname)s] %(name)s: %(message)s"))
     logger.addHandler(_h)
-logger.setLevel(logging.INFO)
+
+    # Prevent propagation to root logger to avoid conflicts
+    logger.propagate = False
 
 # ----------------------------- Helpers ---------------------------------
 

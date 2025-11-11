@@ -104,10 +104,14 @@ from sqlalchemy.orm import sessionmaker as sync_sessionmaker
 from sqlalchemy import create_engine as sync_create_engine
 
 # Create synchronous engine for Celery workers
-sync_engine = sync_create_engine(
-    settings.database_url.replace("postgresql+asyncpg://", "postgresql://"),
-    echo=settings.debug
-)
+# Handle SQLite URLs differently (no protocol change needed)
+if "sqlite" in settings.database_url:
+    sync_engine = sync_create_engine(settings.database_url, echo=settings.debug)
+else:
+    sync_engine = sync_create_engine(
+        settings.database_url.replace("postgresql+asyncpg://", "postgresql://"),
+        echo=settings.debug
+    )
 SessionLocal = sync_sessionmaker(autocommit=False, autoflush=False, bind=sync_engine)
 
 Base = declarative_base()
@@ -166,3 +170,8 @@ async def get_db():
             raise
         finally:
             await session.close()
+
+# Direct session getter for manual session management
+def get_db_session():
+    """Get a database session directly for manual management"""
+    return AsyncSessionLocal()

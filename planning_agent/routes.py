@@ -27,6 +27,78 @@ from .models import (
 )
 from .tasks import process_user_response_task, start_planning_task
 
+async def fallback_to_direct_response_execution(db, job_id, session_id, user_response):
+    """Fallback function for direct response processing when Celery is unavailable"""
+    # Mark job as running
+    await db.execute(
+        update(Job)
+        .where(Job.id == job_id)
+        .values(status="running", updated_at=datetime.utcnow())
+    )
+    await db.commit()
+
+    try:
+        # Import and run response processing directly - run in background thread
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        def run_response_task():
+            try:
+                from .tasks import process_user_response_task
+                process_user_response_task(str(job_id), str(session_id), "direct_user", user_response)
+            except Exception as e:
+                print(f"Response processing task failed: {e}")
+
+        executor = ThreadPoolExecutor(max_workers=1)
+        executor.submit(run_response_task)
+        executor.shutdown(wait=False)
+
+    except Exception as direct_error:
+        print(f"Direct response processing setup failed: {direct_error}")
+        await db.execute(
+            update(Job)
+            .where(Job.id == job_id)
+            .values(status="failed", error_message=str(direct_error), updated_at=datetime.utcnow())
+        )
+        await db.commit()
+        raise HTTPException(status_code=500, detail=f"Response processing failed: {direct_error}")
+
+async def fallback_to_direct_execution(db, job_id, session_id, base_inputs):
+    """Fallback function for direct planning agent execution when Celery is unavailable"""
+    # Mark job as running
+    await db.execute(
+        update(Job)
+        .where(Job.id == job_id)
+        .values(status="running", updated_at=datetime.utcnow())
+    )
+    await db.commit()
+
+    try:
+        # Import and run planning agent directly - run in background thread to avoid blocking
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+
+        def run_task():
+            try:
+                from .tasks import start_planning_task
+                start_planning_task(str(job_id), str(session_id), "direct_user", base_inputs)
+            except Exception as e:
+                print(f"Planning task failed: {e}")
+
+        executor = ThreadPoolExecutor(max_workers=1)
+        executor.submit(run_task)
+        executor.shutdown(wait=False)
+
+    except Exception as direct_error:
+        print(f"Direct execution setup failed: {direct_error}")
+        await db.execute(
+            update(Job)
+            .where(Job.id == job_id)
+            .values(status="failed", error_message=str(direct_error), updated_at=datetime.utcnow())
+        )
+        await db.commit()
+        raise HTTPException(status_code=500, detail=f"Planning execution failed: {direct_error}")
+
 
 router = APIRouter(tags=["Planning Service"])
 # routes = APIRouter()
@@ -57,35 +129,93 @@ async def websocket_endpoint(websocket: WebSocket, user_id: str):
 
 @router.post("/start")
 async def start_planning(request: dict):
-    """Frontend compatibility endpoint for starting planning process"""
+    """Frontend compatibility endpoint for starting planning process - executes real agent"""
     try:
         session_id = request.get("sessionId")
         action = request.get("action", "start_planning")
-        
+
         if action == "start_planning":
-            # Return success for frontend
-            return {
-                "success": True,
-                "message": "Planning process started",
-                "session_id": session_id,
-                "status": "processing"
-            }
+            # Get base inputs from request or use defaults
+            base_inputs = request.get("baseInputs") or request.get("base_inputs")
+            if not base_inputs:
+                base_inputs = {
+                    "industry_use_case": "Industrial Control System",
+                    "process_description": "Generic control process",
+                    "inputs": ["start", "stop"],
+                    "outputs": ["motor", "alarm"],
+                    "process_documentation": [],
+                    "plc_manufacturer": "Siemens",
+                    "plc_model": "S7-1200",
+                    "programming_language": "Ladder Logic"
+                }
+
+            # For frontend compatibility, create a session directly
+            # This will trigger the real planning agent workflow
+            try:
+                from planning_agent.models import CreateSessionRequest
+            except ImportError:
+                from .models import CreateSessionRequest
+            from shared.database import get_db
+            from sqlalchemy.ext.asyncio import AsyncSession
+
+            # Create mock user for frontend compatibility
+            from shared.auth import User
+            mock_user = User(id=_uuid.uuid4(), email="frontend@compat.com", username="frontend_user")
+
+            # Get database session
+            from shared.database import get_db_session
+            db_session = get_db_session()
+            try:
+                # Create session using existing logic
+                session_response = await create_planning_session(
+                    CreateSessionRequest(base_inputs=base_inputs),
+                    mock_user,
+                    db_session
+                )
+
+                return {
+                    "success": True,
+                    "message": "Planning process started with real agent",
+                    "session_id": session_response.session_id,
+                    "status": "processing",
+                    "workflow_state": session_response.workflow_state.model_dump(),
+                    "current_question": session_response.current_question.model_dump() if session_response.current_question else None
+                }
+            finally:
+                await db_session.close()
+
         else:
             raise HTTPException(status_code=400, detail="Invalid action")
-            
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        import traceback
+        error_details = traceback.format_exc()
+        print(f"Planning start failed: {e}")
+        print(f"Traceback: {error_details}")
+        raise HTTPException(status_code=500, detail=f"Planning start failed: {str(e)}")
 
 @router.post("/results")
 async def get_planning_results(request: dict):
-    """Frontend compatibility endpoint for getting planning results"""
+    """Frontend compatibility endpoint for getting planning results - returns real agent results"""
     try:
         session_id = request.get("sessionId")
         action = request.get("action", "get_results")
-        
+
         if action == "get_results":
-            # Return mock mermaid diagram for now
-            mock_diagram = """flowchart TD
+            if not session_id:
+                raise HTTPException(status_code=400, detail="sessionId is required")
+
+            # Get database session
+            from shared.database import get_db_session
+            session = get_db_session()
+            try:
+                # Get session result using existing logic
+                result = await get_result(session_id, None, session)  # Pass None for user since we're using frontend compatibility
+            finally:
+                await session.close()
+
+                # Extract state diagram from result
+                state_diagram = result.state_diagram or """flowchart TD
     A[System Start] --> B{Emergency Stop?}
     B -->|No| C[Check Start Button]
     B -->|Yes| D[System Halt]
@@ -100,7 +230,7 @@ async def get_planning_results(request: dict):
     K -->|Still Moving| J
     L --> M{Stop Button?}
     M -->|Yes| N[Controlled Stop]
-    M -->|No| 
+    M -->|No|
     D --> O[Reset Required]
     O --> P{Reset Button?}
     P -->|Yes| A
@@ -108,23 +238,28 @@ async def get_planning_results(request: dict):
     F --> C
     I --> G
     N --> F
-    
+
     style A fill:#90EE90
     style D fill:#FFB6C1
     style H fill:#87CEEB
     style N fill:#DDA0DD"""
-            
-            return {
-                "success": True,
-                "mermaidDiagram": mock_diagram,
-                "session_id": session_id,
-                "status": "completed"
-            }
+
+                return {
+                    "success": True,
+                    "mermaidDiagram": state_diagram,
+                    "session_id": session_id,
+                    "status": result.status,
+                    "workflow_status": result.workflow_status,
+                    "metadata": result.metadata,
+                    "is_complete": result.is_complete,
+                    "error": result.error
+                }
+
         else:
             raise HTTPException(status_code=400, detail="Invalid action")
-            
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Results retrieval failed: {str(e)}")
 
 # -----------------------------
 # Session lifecycle
@@ -179,21 +314,31 @@ async def create_planning_session(
 
         await db.commit()
 
-        # Trigger Celery workflow
-        async_task = start_planning_task.delay(
-            job_id=str(job_id),
-            session_id=str(session_id),
-            user_id=str(current_user.id),
-            base_inputs=request.base_inputs.model_dump(),
-        )
+        # Try Celery workflow, fallback to direct execution if Redis unavailable
+        from shared.celery_app import celery_app, celery_available
 
-        # Persist Celery task id
-        await db.execute(
-            update(Job)
-            .where(Job.id == job_id)
-            .values(task_id=str(async_task.id), updated_at=datetime.utcnow())
-        )
-        await db.commit()
+        if celery_available and celery_app:
+            try:
+                async_task = start_planning_task.delay(
+                    job_id=str(job_id),
+                    session_id=str(session_id),
+                    user_id=str(current_user.id),
+                    base_inputs=request.base_inputs.model_dump(),
+                )
+
+                # Persist Celery task id
+                await db.execute(
+                    update(Job)
+                    .where(Job.id == job_id)
+                    .values(task_id=str(async_task.id), updated_at=datetime.utcnow())
+                )
+                await db.commit()
+            except Exception as celery_error:
+                print(f"Celery failed, falling back to direct execution: {celery_error}")
+                await fallback_to_direct_execution(db, job_id, session_id, request.base_inputs.model_dump())
+        else:
+            print("Celery not available, using direct execution")
+            await fallback_to_direct_execution(db, job_id, session_id, request.base_inputs.model_dump())
 
         # Response payload
         wf = WorkflowStateResponse(
@@ -273,17 +418,27 @@ async def respond_to_question(
     db.add(job)
     await db.commit()
 
-    # Trigger Celery
-    async_task = process_user_response_task.delay(
-        job_id=str(job_id),
-        session_id=str(session.id),
-        user_id=str(current_user.id),
-        user_response=response.model_dump(),
-    )
-    await db.execute(
-        update(Job).where(Job.id == job_id).values(task_id=str(async_task.id), updated_at=datetime.utcnow())
-    )
-    await db.commit()
+    # Try Celery, fallback to direct execution
+    from shared.celery_app import celery_app, celery_available
+
+    if celery_available and celery_app:
+        try:
+            async_task = process_user_response_task.delay(
+                job_id=str(job_id),
+                session_id=str(session.id),
+                user_id=str(current_user.id),
+                user_response=response.model_dump(),
+            )
+            await db.execute(
+                update(Job).where(Job.id == job_id).values(task_id=str(async_task.id), updated_at=datetime.utcnow())
+            )
+            await db.commit()
+        except Exception as celery_error:
+            print(f"Celery failed for response processing, falling back to direct execution: {celery_error}")
+            await fallback_to_direct_response_execution(db, job_id, session_id, response.model_dump())
+    else:
+        print("Celery not available for response processing, using direct execution")
+        await fallback_to_direct_response_execution(db, job_id, session_id, response.model_dump())
 
     # Return current snapshot (still waiting for worker to update state)
     state = session.state_data or {}

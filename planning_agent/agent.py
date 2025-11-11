@@ -46,15 +46,28 @@ from pathlib import Path
 logs_dir = Path(__file__).parent.parent / "logs"
 logs_dir.mkdir(exist_ok=True)
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler(logs_dir / 'planning_agent.log')
-    ]
-)
-logger = logging.getLogger(__name__)
+# Setup planning logger with dedicated file handler
+logger = logging.getLogger('planning_agent')
+logger.setLevel(logging.INFO)
+
+# Only add handlers if they don't already exist
+if not logger.handlers:
+    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
+    # File handler for planning logs
+    file_handler = logging.FileHandler(logs_dir / 'planning_agent.log')
+    file_handler.setLevel(logging.INFO)
+    file_handler.setFormatter(formatter)
+    logger.addHandler(file_handler)
+
+    # Stream handler for console output
+    stream_handler = logging.StreamHandler()
+    stream_handler.setLevel(logging.INFO)
+    stream_handler.setFormatter(formatter)
+    logger.addHandler(stream_handler)
+
+    # Prevent propagation to root logger to avoid conflicts
+    logger.propagate = False
 
 
 api_key = os.getenv("GOOGLE_API_KEY")

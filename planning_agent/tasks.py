@@ -22,7 +22,7 @@ class CallbackTask(Task):
     def update_progress(self, job_id: str, user_id: str, progress: int,
                         message: str | None = None, status: str = "running") -> None:
         # Update DB
-        asyncio.run(DatabaseManager.update_job_status(job_id, status, progress))
+        run_async(DatabaseManager.update_job_status(job_id, status, progress, error_message=message))
         # Push over WS
         WebSocketNotifier.publish_job_update(user_id, job_id, progress, status, message)
 

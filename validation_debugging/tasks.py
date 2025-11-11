@@ -158,16 +158,39 @@ def start_validation_task(self, job_id: str, session_id: str, user_id: str, base
     try:
         logger.info(f"Starting validation task for session {session_id}")
         self.update_progress(job_id, user_id, 5, "Starting validation workflow...")
+
+        # Debug: Log the inputs
+        logger.info(f"DEBUG: base_inputs = {base_inputs}")
+        logger.info(f"DEBUG: base_inputs type = {type(base_inputs)}")
+        logger.info(f"DEBUG: base_inputs keys = {list(base_inputs.keys()) if isinstance(base_inputs, dict) else 'Not a dict'}")
         
         # Get agent instance
         agent = _get_agent_instance()
-        
+
         self.update_progress(job_id, user_id, 20, "Preparing & transpiling (if needed)...")
-        
-        # Execute validation workflow
-        state = agent.execute_enhanced_debugging_workflow(base_inputs=base_inputs, prev_state=None)
+
+        # Execute validation workflow - ensure synchronous execution
+        logger.info("DEBUG: About to call execute_enhanced_debugging_workflow")
+        try:
+            state = agent.execute_enhanced_debugging_workflow(base_inputs=base_inputs, prev_state=None)
+            logger.info(f"DEBUG: Workflow execution result state = {state}")
+            logger.info(f"DEBUG: Workflow execution result state type = {type(state)}")
+            logger.info(f"DEBUG: Workflow execution result state keys = {list(state.keys()) if isinstance(state, dict) else 'Not a dict'}")
+        except Exception as workflow_error:
+            logger.error(f"Workflow execution failed: {workflow_error}")
+            state = {
+                "error_message": str(workflow_error),
+                "is_complete": False,
+                "waiting_for_user": False,
+                "workflow_status": "error"
+            }
         
         # Determine status based on workflow result
+        logger.info(f"DEBUG: Analyzing workflow result for status determination")
+        logger.info(f"DEBUG: state.get('error_message') = {state.get('error_message')}")
+        logger.info(f"DEBUG: state.get('waiting_for_user') = {state.get('waiting_for_user')}")
+        logger.info(f"DEBUG: state.get('is_complete') = {state.get('is_complete')}")
+
         if state.get("error_message"):
             status = "error"
         elif state.get("waiting_for_user"):
@@ -176,22 +199,26 @@ def start_validation_task(self, job_id: str, session_id: str, user_id: str, base
             status = "completed"
         else:
             status = "active"
-        
+
+        logger.info(f"DEBUG: Determined status = {status}")
+
         # Save session state
         _save_session_state_sync(session_id, state, status)
-        
+
         # Update progress
         progress_message = "Waiting for your input..." if status == "waiting_for_user" else "Validation complete"
         self.update_progress(job_id, user_id, 100, progress_message, "completed")
-        
+
         logger.info(f"Validation task completed for session {session_id}")
-        return {
+        result_dict = {
             "status": "success",
             "waiting_for_user": bool(state.get("waiting_for_user")),
             "is_complete": bool(state.get("is_complete")),
             "workflow_status": state.get("workflow_status"),
             "error_message": state.get("error_message")
         }
+        logger.info(f"DEBUG: Returning result_dict = {result_dict}")
+        return result_dict
         
     except Exception as e:
         logger.error(f"Validation task failed: {e}")

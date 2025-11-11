@@ -19,8 +19,13 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 # HTTP Bearer token scheme
 security = HTTPBearer()
 
-# Redis client for token blacklisting
-redis_client = redis.from_url(settings.redis_url, decode_responses=True)
+# Redis client for token blacklisting (disabled for now to avoid connection issues)
+try:
+    redis_client = redis.from_url(settings.redis_url, decode_responses=True)
+    redis_client.ping()  # Test connection
+except redis.ConnectionError:
+    # Fallback: create a dummy client that doesn't fail
+    redis_client = None
 
 class AuthService:
     """Authentication service handling JWT tokens and user management"""
@@ -59,21 +64,21 @@ class AuthService:
     def verify_token(token: str, token_type: str = "access") -> dict:
         """Verify JWT token and return payload"""
         try:
-            # Check if token is blacklisted
-            if redis_client.get(f"blacklisted_token:{token}"):
+            # Check if token is blacklisted (skip if Redis not available)
+            if redis_client and redis_client.get(f"blacklisted_token:{token}"):
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="Token has been revoked"
                 )
-            
+
             payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
-            
+
             if payload.get("type") != token_type:
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="Invalid token type"
                 )
-            
+
             return payload
         except JWTError:
             raise HTTPException(
@@ -84,6 +89,10 @@ class AuthService:
     @staticmethod
     def blacklist_token(token: str, exp_time: datetime):
         """Add token to blacklist in Redis"""
+        # Skip if Redis not available
+        if not redis_client:
+            return
+
         # Calculate TTL for Redis key (time until token expires)
         ttl = int((exp_time - datetime.utcnow()).total_seconds())
         if ttl > 0:

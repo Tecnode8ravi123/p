@@ -96,7 +96,16 @@ def _update_job_status_sync(job_id: str, status: str, progress: int = None):
 
 class ProgressTask(Task):
     def update_progress(self, job_id: str, user_id: str, pct: int, message: Optional[str] = None, status: str = "running"):
-        _update_job_status_sync(job_id, status, pct)
+        try:
+            from shared.celery_app import run_async
+            run_async(DatabaseManager.update_job_status(
+                job_id=job_id,
+                status=status,
+                progress=pct,
+                error_message=message
+            ))
+        except Exception as e:
+            print(f"Error updating progress: {e}")
         publish_ws(user_id, job_id, pct, status, message)
 
 
